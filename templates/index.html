@@ -1,0 +1,238 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+
+<!-- HOME INTRO SECTION -->
+
+<div class="home-intro">
+
+    <h1>
+        Welcome to Healthcare AI System 🏥
+    </h1>
+
+    <p>
+        A smart healthcare management platform powered by
+        Artificial Intelligence to improve patient care,
+        disease prediction, and doctor interaction.
+    </p>
+
+
+    <div class="intro-features">
+
+
+        <div class="intro-card">
+
+            <h3>
+                🤖 AI Disease Prediction
+            </h3>
+
+            <p>
+                Predict possible diseases based on symptoms
+                using Machine Learning technology.
+            </p>
+
+        </div>
+
+
+
+        <div class="intro-card">
+
+            <h3>
+                👨‍⚕️ Doctor Appointment
+            </h3>
+
+            <p>
+                Book appointments and connect with doctors
+                easily through the system.
+            </p>
+
+        </div>
+
+
+
+        <div class="intro-card">
+
+            <h3>
+                📋 Health Records
+            </h3>
+
+            <p>
+                Store and manage patient profiles and
+                prediction history securely.
+            </p>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+
+<!-- LOGIN / REGISTER SECTION -->
+
+
+<div class="auth-container">
+
+
+    <!-- LOGIN -->
+
+    <div class="auth-box" id="loginBox">
+
+
+        <h1 class="auth-title">
+            Healthcare AI
+        </h1>
+
+
+        <p class="auth-subtitle">
+            Login to your account
+        </p>
+
+
+        <form action="/login" method="POST">
+
+            <input type="email" name="email" placeholder="Email" required>
+
+            <input type="password" name="password" placeholder="Password" required>
+
+
+            <button class="auth-btn">
+                Log In
+            </button>
+
+
+        </form>
+
+
+        <div class="divider">
+            <span>OR</span>
+        </div>
+
+
+        <p>
+            Don't have an account?
+
+            <a onclick="showRegister()">
+                Sign up
+            </a>
+
+        </p>
+
+
+    </div>
+
+
+
+
+
+    <!-- REGISTER -->
+
+
+    <div class="auth-box hide" id="registerBox">
+
+
+        <h1 class="auth-title">
+            Healthcare AI
+        </h1>
+
+
+        <p class="auth-subtitle">
+            Create your account
+        </p>
+
+
+        <form action="/register" method="POST">
+
+
+            <input type="text" name="name" placeholder="Full Name" required>
+
+
+            <input type="email" name="email" placeholder="Email" required>
+
+
+            <input type="password" name="password" placeholder="Password" required>
+
+
+            <select name="role">
+
+
+                <option value="patient">
+                    Patient
+                </option>
+
+
+                <option value="doctor">
+                    Doctor
+                </option>
+
+
+                <option value="admin">
+                    Admin
+                </option>
+
+
+            </select>
+
+
+            <button class="auth-btn">
+                Sign Up
+            </button>
+
+
+        </form>
+
+
+        <div class="divider">
+            <span>OR</span>
+        </div>
+
+
+        <p>
+
+            Already have an account?
+
+            <a onclick="showLogin()">
+                Login
+            </a>
+
+        </p>
+
+
+    </div>
+
+
+</div>
+
+
+
+
+<script>
+
+    function showRegister() {
+
+        document.getElementById("loginBox")
+            .classList.add("hide");
+
+        document.getElementById("registerBox")
+            .classList.remove("hide");
+
+    }
+
+
+    function showLogin() {
+
+        document.getElementById("registerBox")
+            .classList.add("hide");
+
+        document.getElementById("loginBox")
+            .classList.remove("hide");
+
+    }
+
+</script>
+
+
+{% endblock %}

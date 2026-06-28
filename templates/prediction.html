@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container">
+
+    <h2 class="mb-4">
+        AI Disease Prediction 🤖
+    </h2>
+
+    <form method="POST" class="card p-4 shadow">
+
+        <label>
+            Fever
+        </label>
+
+        <select name="fever" class="form-control mb-3">
+            <option value="1">Yes</option>
+            <option value="0">No</option>
+        </select>
+
+
+        <label>
+            Cough
+        </label>
+
+        <select name="cough" class="form-control mb-3">
+            <option value="1">Yes</option>
+            <option value="0">No</option>
+        </select>
+
+
+        <label>
+            Headache
+        </label>
+
+        <select name="headache" class="form-control mb-3">
+            <option value="1">Yes</option>
+            <option value="0">No</option>
+        </select>
+
+
+        <label>
+            Fatigue
+        </label>
+
+        <select name="fatigue" class="form-control mb-3">
+            <option value="1">Yes</option>
+            <option value="0">No</option>
+        </select>
+
+
+        <label>
+            Sore Throat
+        </label>
+
+        <select name="sore_throat" class="form-control mb-3">
+            <option value="1">Yes</option>
+            <option value="0">No</option>
+        </select>
+
+
+        <label>
+            Body Pain
+        </label>
+
+        <select name="body_pain" class="form-control mb-3">
+            <option value="1">Yes</option>
+            <option value="0">No</option>
+        </select>
+
+
+        <label>
+            Breathing Difficulty
+        </label>
+
+        <select name="breathing" class="form-control mb-3">
+            <option value="1">Yes</option>
+            <option value="0">No</option>
+        </select>
+
+
+        <button class="btn btn-success">
+            Predict Disease
+        </button>
+
+    </form>
+
+
+
+    {% if result %}
+
+    <div class="alert alert-info mt-4">
+
+        <h3>
+            Prediction Result:
+        </h3>
+
+        <h2>
+            {{result}}
+        </h2>
+
+
+        <a href="{{ url_for('save_prediction') }}" class="btn btn-success">
+            Save Result
+        </a>
+
+
+    </div>
+
+    {% endif %}
+
+
+</div>
+
+{% endblock %}

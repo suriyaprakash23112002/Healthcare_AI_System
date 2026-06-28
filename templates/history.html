@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+
+<h2>
+    Medical History
+</h2>
+
+
+{% if records %}
+
+
+{% for r in records %}
+
+
+<div class="card p-3 mb-3 shadow">
+
+
+    <h4>
+        Disease:
+        {{r.disease}}
+    </h4>
+
+
+    <p>
+        Symptoms:
+        {{r.symptoms}}
+    </p>
+
+
+    <p>
+        Date:
+        {{r.created_at}}
+    </p>
+
+
+</div>
+
+
+{% endfor %}
+
+
+{% else %}
+
+
+<div class="alert alert-info">
+
+    No prediction history found
+
+</div>
+
+
+{% endif %}
+
+
+
+<a href="/dashboard" class="btn btn-primary">
+
+    Back Dashboard
+
+</a>
+
+
+{% endblock %}

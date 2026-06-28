@@ -1,0 +1,224 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+
+<div class="dashboard-header">
+
+<h1>
+Welcome, {{name}} 👋
+</h1>
+
+<p>
+Healthcare AI Management System
+</p>
+
+</div>
+
+
+
+{% if role=="patient" %}
+
+
+<div class="dashboard-grid">
+
+
+<div class="dash-card">
+
+<h2>👤</h2>
+
+<h3>
+Patient Profile
+</h3>
+
+<p>
+Manage your personal health details
+</p>
+
+<a href="/patient_profile" class="dash-btn">
+Open
+</a>
+
+</div>
+
+
+
+<div class="dash-card">
+
+<h2>📅</h2>
+
+<h3>
+Appointments
+</h3>
+
+<p>
+Book and view appointments
+</p>
+
+<a href="/book_appointment" class="dash-btn">
+Book Now
+</a>
+
+</div>
+
+
+
+<div class="dash-card">
+
+<h2>🤖</h2>
+
+<h3>
+AI Prediction
+</h3>
+
+<p>
+Predict diseases using symptoms
+</p>
+
+<a href="/prediction" class="dash-btn">
+Predict
+</a>
+
+</div>
+
+
+
+<div class="dash-card">
+
+<h2>📋</h2>
+
+<h3>
+Medical History
+</h3>
+
+<p>
+View previous reports
+</p>
+
+<a href="/history" class="dash-btn">
+View
+</a>
+
+</div>
+
+
+
+<div class="dash-card">
+
+<h2>🗓</h2>
+
+<h3>
+My Appointments
+</h3>
+
+<p>
+Check appointment status
+</p>
+
+<a href="/my_appointments" class="dash-btn">
+View
+</a>
+
+</div>
+
+
+</div>
+
+
+{% endif %}
+
+
+
+
+
+{% if role=="doctor" %}
+
+
+<div class="dashboard-grid">
+
+
+<div class="dash-card">
+
+<h2>👨‍⚕️</h2>
+
+<h3>
+Doctor Profile
+</h3>
+
+<a href="/doctor_profile" class="dash-btn">
+Create Profile
+</a>
+
+</div>
+
+
+
+<div class="dash-card">
+
+<h2>📅</h2>
+
+<h3>
+Appointments
+</h3>
+
+<a href="/doctor_appointments" class="dash-btn">
+Manage
+</a>
+
+</div>
+
+
+</div>
+
+
+{% endif %}
+
+
+
+
+
+
+{% if role=="admin" %}
+
+
+<div class="dashboard-grid">
+
+
+<div class="dash-card">
+
+<h2>📊</h2>
+
+<h3>
+Admin Panel
+</h3>
+
+<a href="/admin_dashboard" class="dash-btn">
+Open Dashboard
+</a>
+
+</div>
+
+
+</div>
+
+
+{% endif %}
+
+
+
+
+<div class="logout-area">
+
+
+<a href="/logout" class="btn btn-danger">
+
+Logout
+
+</a>
+
+
+</div>
+
+
+
+{% endblock %}

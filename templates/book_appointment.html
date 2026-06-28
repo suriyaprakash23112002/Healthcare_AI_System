@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="auth-container">
+    <div class="auth-box">
+
+        <h2>
+            Book Doctor Appointment 📅
+        </h2>
+
+        <form method="POST" action="/book_appointment">
+
+            <label>
+                Select Doctor
+            </label>
+
+            <select name="doctor" required>
+
+                <option value="">
+                    Choose Doctor
+                </option>
+
+                {% for d in doctors %}
+
+                <option value="{{d.doctor_id}}">
+                    Dr. {{d.name}} - {{d.specialization}}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+
+            <label>
+                Appointment Date
+            </label>
+
+            <input type="date" name="date" required>
+
+
+            <label>
+                Appointment Time
+            </label>
+
+            <input type="time" name="time" required>
+
+
+            <button type="submit" class="dash-btn">
+                Book Appointment
+            </button>
+
+        </form>
+
+
+        <br>
+
+
+        <a href="/dashboard" class="dash-btn">
+            Back to Dashboard
+        </a>
+
+
+    </div>
+</div>
+
+{% endblock %}

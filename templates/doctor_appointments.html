@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+
+
+
+<h2>
+    Doctor Appointments
+</h2>
+
+
+
+{% for a in appointments %}
+
+
+
+<div class="card p-3 mb-3 shadow">
+
+
+    <h4>
+        Patient:
+        {{a.patient_name}}
+    </h4>
+
+
+    <p>
+
+        Date:
+        {{a.appointment_date}}
+
+    </p>
+
+
+    <p>
+
+        Time:
+        {{a.appointment_time}}
+
+    </p>
+
+
+    <p>
+
+        Status:
+
+        <b>
+            {{a.status}}
+        </b>
+
+    </p>
+
+
+
+    <a href="/update_status/{{a.appointment_id}}/Accepted" class="btn btn-success">
+
+        Accept
+
+    </a>
+
+
+
+    <a href="/update_status/{{a.appointment_id}}/Rejected" class="btn btn-danger">
+
+        Reject
+
+    </a>
+
+
+
+</div>
+
+
+
+{% endfor %}
+
+
+
+{% endblock %}

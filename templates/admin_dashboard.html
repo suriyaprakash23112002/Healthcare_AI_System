@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+
+<h2 class="mb-4">
+    Admin Dashboard 📊
+</h2>
+<div class="dashboard-grid">
+    <div class="dash-card">
+        <h2>👥</h2>
+        <h3>
+            Users
+        </h3>
+        <h1>
+            {{users}}
+        </h1>
+    </div>
+    <div class="dash-card">
+        <h2>🧑‍🤝‍🧑</h2>
+        <h3>
+            Patients
+        </h3>
+        <h1>
+            {{patients}}
+        </h1>
+    </div>
+    <div class="dash-card">
+        <h2>👨‍⚕️</h2>
+        <h3>
+            doctors
+        </h3>
+        <h1>
+            {{doctors}}
+        </h1>
+    </div>
+    <div class="dash-card">
+        <h2>📅</h2>
+        <h3>
+            Appointments
+        </h3>
+        <h1>
+            {{appointments}}
+        </h1>
+    </div>
+    <div class="dash-card">
+        <h2>🤖</h2>
+        <h3>
+            AI Predictions
+        </h3>
+        <h1>
+            {{predictions}}
+        </h1>
+    </div>
+</div>
+
+{% endblock %}
